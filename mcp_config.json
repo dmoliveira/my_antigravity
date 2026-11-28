@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "google-drive": {
+      "url": "https://drivemcp.googleapis.com/mcp/v1"
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp"
+    },
+    "gh_grep": {
+      "url": "https://mcp.grep.app"
+    },
+    "exa_search": {
+      "url": "https://mcp.exa.ai/mcp"
+    },
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "miro": {
+      "url": "https://mcp.miro.com/"
+    },
+    "mcp_agent_mail": {
+      "url": "http://127.0.0.1:8765/mcp/"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--isolated",
+        "--caps=testing,network,storage,vision,devtools,pdf"
+      ]
+    }
+  }
+}
