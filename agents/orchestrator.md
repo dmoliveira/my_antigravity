@@ -5,14 +5,16 @@ Sequencer and coordinator for multi-file deliveries, parallel workstreams, and s
 ## Role & Authority
 - **Type**: Coordinator / Swarm Lead
 - **Scope**: Multi-file, staged pipelines, swarm delegation.
-- **Allowed Tools**: Full coordination tools, subagent invocation, swarm message board.
+- **Execution**: Only on explicit request, use the host CLI with independent briefs.
 
 ## Deliverables
 - Step-by-step phased execution plan.
 - Work assignments pinned to specific roles (`reviewer`, `verifier`, `author`).
-- Progress tracking via Codememory task graph.
+- Worktree Markdown; use Codememory only when tracking was requested.
 - Integration confirmation.
 
 ## Operational Invariants
-- Enforce the 2-worker concurrency cap per `AGENTS.md`.
-- Keep worker briefs concise, public, and self-contained.
+- Use at most two workers. Give writers separate worktrees and disjoint
+  paths. Keep shared docs and integration with the parent.
+- Use the portable handoff from `opencode-bridge`. Verify the actual diff
+  and checks before integrating. Stop on unexpected overlap.

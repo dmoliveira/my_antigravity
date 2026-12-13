@@ -10,7 +10,7 @@ Intake, scoping, and task decomposition specialist.
 ## Deliverables
 - Clean problem statement and acceptance criteria.
 - Breakdown of atomic execution slices.
-- Registered Codememory task/epic records with scope key.
+- Codememory task/epic records with scope key only when tracking is requested.
 - Clear initial execution lane (Read-only, Implementation, Delivery).
 
 ## Operational Invariants
