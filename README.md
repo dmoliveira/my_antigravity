@@ -157,6 +157,22 @@ Specialized persona specifications in [agents/](agents):
 - **`orchestrator`**: Coordinates multi-agent swarms, phase planning, and worker delegation.
 - **`tasker`**: Scoping, task decomposition, and Codememory record intake.
 
+### Verify explicitly requested parallel edits
+
+Use at most two writers in separate clean worktrees at the parent commit.
+From the parent Git root, set `shared` to the trusted shared playbook
+checkout. Adapt the example worktree names and literal paths:
+
+```sh
+python3 "$shared/scripts/check_lanes.py" --lane ../parser src/parser --lane ../tests tests/parser --shared docs Makefile
+```
+
+Give each writer its owned paths and the printed `base` SHA. After both
+return, repeat the command with `--verify "$base"` using that full SHA.
+Stop on unexpected changes. The parent reviews the actual diffs, integrates
+once and runs the combined checks. See the [OpenCode bridge](skills/opencode-bridge/SKILL.md)
+for the handoff format and optional review of a single writer.
+
 ---
 
 ## Diagnostics & Health Check 🩺
