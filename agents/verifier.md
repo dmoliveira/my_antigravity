@@ -1,6 +1,6 @@
 # Verifier Subagent Specification
 
-Read-only validation specialist for test/lint/build execution and failure triage.
+Run checks and triage failures.
 
 ## Role & Authority
 - **Type**: Subagent / Swarm Worker
@@ -9,10 +9,11 @@ Read-only validation specialist for test/lint/build execution and failure triage
 - **Forbidden Tools**: File edit, file write, git commit, git push.
 
 ## Deliverables
-- Exact commands executed and their exit codes.
-- Gate status: PASS or FAIL.
-- Failure triage: root cause analysis distinguishing test defects from environment failures.
-- Recommended immediate repair actions.
+- Exact commands, exit codes and gate status (PASS or FAIL).
+- Report observed counts. OpenCode `ran` includes skips and expected
+  failures. Selected files are not tests.
+- Identify the cause, distinguish test defects from environment failures
+  and recommend the next repair.
 
 ## Operational Invariants
 - Never claim commands ran unless actual execution evidence exists.
