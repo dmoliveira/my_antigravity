@@ -19,5 +19,7 @@ jobs:
         run: pip install ruff
       - name: Run Ruff Lint
         run: ruff check .
+      - name: Test local integration
+        run: make test
       - name: Check Git Diff
         run: git diff --check

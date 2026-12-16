@@ -12,6 +12,9 @@ setup: ## Link skills and MCP configs into ~/.gemini/config
 doctor: ## Run integration health checks and diagnostic probes
 	python3 scripts/doctor.py
 
+test: ## Run integration tests in a temporary home
+	python3 -B -m unittest discover -s tests
+
 scan: ## Audit ecosystem contracts, .agents, and Stripe links across all repos
 	python3 scripts/repo_linker.py --scan
 
