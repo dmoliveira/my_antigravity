@@ -64,6 +64,11 @@
 
 ## 1-Click Installation 🚀
 
+Keep the [agents.md](https://github.com/dmoliveira/agents.md) checkout in
+`../agents_md` next to `my_antigravity`. Its `AGENTS.md` and
+`.agents/skills/` supply the shared instructions and skills. Updating
+either checkout updates the linked files without reinstalling.
+
 ### Via Shell Script
 ```bash
 # 1. Clone or navigate to repo
@@ -80,6 +85,7 @@ cd my_antigravity
 ```bash
 make install        # Run installer & configure ~/.gemini/config/
 make doctor         # Run full diagnostic suite
+make test           # Run the offline integration checks
 make link-siblings  # Link AGENTS.md across all sibling project repos
 make check          # Run lint, doctor, and diff checks
 ```
@@ -121,8 +127,8 @@ Skills installed in `skills/` and symlinked to `~/.gemini/config/skills/`:
 
 | Skill | Description | Intensity / Modes |
 | :--- | :--- | :--- |
-| [concise-mode](skills/concise-mode/SKILL.md) | Compact communication rules that lower token overhead without losing technical substance. | `off`, `lite` (default), `full`, `ultra` |
-| [iterative-testing](skills/iterative-testing/SKILL.md) | Guidance for live-state runtime, sandbox, and `tmux` validation decisions. | `auto`, `on`, `off` |
+| [concise-mode](https://github.com/dmoliveira/agents.md/blob/main/.agents/skills/concise-mode/SKILL.md) | Compact responses that preserve scope, commands, and evidence. | On request or by configuration |
+| [iterative-testing](https://github.com/dmoliveira/agents.md/blob/main/.agents/skills/iterative-testing/SKILL.md) | Check live state or a sandbox when static tests aren't enough. | As needed |
 | [codememory](skills/codememory/SKILL.md) | Command reference and execution lifecycle for the `oc` typed work graph CLI. | Intake, Session, Transition, Closeout |
 | [opencode-bridge](skills/opencode-bridge/SKILL.md) | Bridge Antigravity workflows with OpenCode configs, sessions, and agents. | Diagnostics, Session inspect |
 
@@ -205,7 +211,11 @@ before invoking the reader.
 
 ## Diagnostics & Health Check 🩺
 
-Run `make doctor` or `./install.sh` to run the comprehensive health audit:
+Run `make doctor` or `./install.sh` to run the comprehensive health audit.
+The GitHub and Codememory probes run concurrently with a 10-second timeout
+each. A configured skill without `SKILL.md` fails the check. If a link is
+broken, check its target before running setup again; setup preserves existing
+links. Skills you haven't linked yet are listed for information.
 
 ```
 ============================================================

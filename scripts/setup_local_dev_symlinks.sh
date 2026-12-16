@@ -15,13 +15,17 @@ link_skill() {
   local target_src="${REPO_DIR}/skills/${skill_name}"
   local target_link="${GEMINI_SKILLS_DIR}/${skill_name}"
 
-  if [ -L "${target_link}" ]; then
-    echo "  [OK] Skill '${skill_name}' symlink already exists: ${target_link}"
-  elif [ -e "${target_link}" ]; then
+  if [ ! -L "${target_link}" ] && [ -e "${target_link}" ]; then
     echo "  [WARN] Path '${target_link}' already exists and is not a symlink. Skipping."
-  else
+    return
+  fi
+  if [ ! -L "${target_link}" ]; then
     ln -s "${target_src}" "${target_link}"
-    echo "  [CREATED] Linked skill '${skill_name}' -> ${target_src}"
+  fi
+  if [ -f "${target_link}/SKILL.md" ]; then
+    echo "  [OK] Skill '${skill_name}' is linked: ${target_link}"
+  else
+    echo "  [WARN] Missing ${target_link}/SKILL.md. Check the link and the sibling agents_md checkout."
   fi
 }
 
